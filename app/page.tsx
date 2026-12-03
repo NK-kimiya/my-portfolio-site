@@ -3,181 +3,365 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 
 export default function Home() {
+  const navigation = (
+    <nav aria-label="メインナビゲーション">
+      <ul className="md:flex">
+        <li>
+          <a className="block p-2" href="#about">
+            ABOUT
+          </a>
+        </li>
+        <li>
+          <a className="block p-2" href="#work">
+            ACTIVE
+          </a>
+        </li>
+        <li>
+          <a className="block p-2" href="#learn">
+            LEARNING
+          </a>
+        </li>
+        <li>
+          <a className="block p-2" href="#skills">
+            SKILLS
+          </a>
+        </li>
+      </ul>
+    </nav>
+  );
+
   return (
     <div className="">
-      <header className="bg-black text-white md:flex md:justify-between">
-        <h1 className="text-2xl py-2 px-4">kimiyasu</h1>
-        <nav className="">
-          <ul className="flex">
-            <li className="p-2">
-              <a href="#work">WORKS</a>
-            </li>
-            <li className="p-2">
-              <a href="#learn">LEARNING</a>
-            </li>
-            <li className="p-2">
-              <a href="#SKILLS">SKILLS</a>
-            </li>
-          </ul>
-        </nav>
+      <header className="relative px-4 py-2 md:flex md:items-center md:justify-between bg-gray-800">
+        <h1 className="text-2xl text-gray-200">kimiyasu</h1>
+
+        <details className="md:hidden text-gray-200">
+          <summary className="absolute top-2 right-4 cursor-pointer list-none rounded px-2 py-1 [&::-webkit-details-marker]:hidden">
+            <span aria-hidden="true">☰</span> メニュー
+          </summary>
+          <div className="mt-2">{navigation}</div>
+        </details>
+
+        <div className="hidden md:block text-gray-200">{navigation}</div>
       </header>
-      <div id="main-visual" className="p-4 w-5/6 mx-auto">
-        <small className="p-4">STUDENT PORTFOLIO / 2026</small>
-        <h2 className="text-4xl p-4">
-          I want to use IT to alleviate the loneliness<br></br> of people with
-          disabilities or illnesses
-        </h2>
-        <button className="bg-green-800 py-2 px-2 rounded-2xl m-4 text-2xl w-4/6 md:w-80 text-center">
-          <a href="https://github.com/NK-kimiya?tab=repositories" className="block  flex w-full text-center justify-center">
-            <FontAwesomeIcon icon={faGithub} className="w-[30px] text-white" />
-            <p className="text-white pl-1">GitHub</p>
+
+      <div
+        id="main-visual-img.png"
+        className="relative isolate mx-auto flex aspect-[390/650] w-full items-center overflow-hidden text-white md:aspect-[1024/500] md:px-12 xl:aspect-[1920/700]"
+      >
+        <Image
+          src="/main-sm.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-20 block object-cover md:hidden"
+        />
+
+        <Image
+          src="/main-visual-lg.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-20 hidden object-cover md:block xl:hidden"
+        />
+
+        <Image
+          src="/main-visual-xl.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-20 hidden object-cover xl:block"
+        />
+
+        <div className="absolute sm:top-[25%] left-1/2 -translate-x-1/2 w-100 md:w-150 p-3">
+          <p className="text-sm font-semibold tracking-wider text-[#786353] text-xl">
+            STUDENT PORTFOLIO / 2026
+          </p>
+          <h2 className="mt-4  text-[#786353] text-4xl font-bold">
+            I want to use IT to alleviate the loneliness of people with
+            disabilities or illnesses
+          </h2>
+          <a
+            href="https://github.com/NK-kimiya?tab=repositories"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-green-800 px-20 py-3 font-semibold hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <FontAwesomeIcon
+              icon={faGithub}
+              className="w-5"
+              aria-hidden="true"
+            />
+            GitHub
           </a>
-        </button>
+        </div>
       </div>
       <main className="">
-        <div id="work" className="w-5/6 mx-auto font-bold">
-          <small className="p-4">PRODUCT</small>
-          <h3 className="text-2xl font-bold">制作物・活動</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="shadow-lg p-6 m-2">
-              <Image
-                className="w-80"
-                src="/2024-web-contest.png"
-                alt="第24回webコンテスト"
-                width={800}
-                height={600}
-                priority
-              />
-              <small>WEB CONTEST</small>
-              <h3>
-                第24回全国中学高校Webコンテスト(高校生の部（Web教材・社会科学）)
-                Webコンテスト
-              </h3>
-              <p className="">銀賞</p>
-              <p>
-                <a
-                  href="https://webcon.japias.jp/page-library_24.html"
-                  className="inline-flex font-medium items-center text-fg-brand hover:underline text-blue-500"
-                >
-                  全国中学高校Webコンテスト第24回受賞作品
-                </a>
-              </p>
-              <p>
+        <div id="about" className="w-5/6 mx-auto font-bold my-15">
+          <small className="p-4">About Me</small>
+          <h3 className="text-2xl font-bold">私について</h3>
+          <p>
+            私は、自身の経験を原点に、ITの力で人々の不安や孤独感を緩和することを目指しています。
+            1歳3カ月のとき、高リスク群の神経芽腫と診断されました。抗がん剤治療によって完治したものの、治療の副作用は身体の成長に大きな影響を及ぼし、その後の人生にもさまざまな制約をもたらしました。
+            中学生になると、後遺症によって大好きだったスポーツができなくなったことに加え、身体的な制約や将来に対するさまざまな葛藤を抱えるようになりました。さらに、日常生活の中で心ない言葉を掛けられることも多く、自分自身の価値を見失い、深い孤独を感じるようになりました。
+            高校への進学を機に環境が変わることを期待しましたが、思い描いていたようにはいきませんでした。
+            そんな私の転機となったのが、プログラミングとの出会いです。
+            高校時代にWebコンテストへ参加したことをきっかけに、スポーツに代わる新たな趣味を見つけ、自分のアイデアを形にできるITの楽しさを知りました。
+            さらに、大学でのハッカソンを通じて、ITには人々が抱える悩みや社会課題にアプローチできる可能性があることを実感しました。そして、自分自身が抱えてきたやるせない気持ちや孤独の経験も、プロダクトという形に変えることで、誰かの力になれるのではないかと考えるようになりITを通じて実現することが目標です。
+          </p>
+          <div className="my-10">
+            <div className="flex shadow-sm my-3">
+              <div className="p-2">
+                <p>2021年高校</p>
+              </div>
+              <div className="p-2">
+                <h3>Pollution Prevention Process</h3>
+                <small>プログラミングとの出会い</small>
+                <p>
+                  環境問題に関するWeb教材の制作。全国中学高校Webコンテスト銀賞。
+                </p>
                 <a
                   href="https://contest.japias.jp/tqj24/240313G/"
-                  className="inline-flex font-medium items-center text-fg-brand hover:underline text-blue-500"
+                  className="text-sm underline"
+                  target="blank"
                 >
-                  作品名「汚染防止プロセス～現状から今できることへ～」
+                  制作実績を見る
                 </a>
-              </p>
+              </div>
+            </div>
+            <div className="flex shadow-sm my-3">
+              <div className="p-2">
+                <p>2023年</p>
+                <small>大学</small>
+              </div>
+              <div className="p-2">
+                <h3>ポチナビ</h3>
+                <small>ITによる社会課題解決への関心</small>
+                <p>
+                  視覚障がい者向けの生活支援アプリの開発。最優秀賞・Happy
+                  Hacking賞。
+                </p>
+                <a
+                  href="https://hack-u-portfolio-site.vercel.app/"
+                  className="text-sm underline"
+                  target="blank"
+                >
+                  制作実績を見る
+                </a>
+              </div>
             </div>
 
-            <div className="shadow-lg p-6 m-3">
-              <Image
-                className="w-80"
-                src="/hack-u.png"
-                alt="ハッカソンイメージ"
-                width={800}
-                height={600}
-                priority
-              />
-              <small className="text-green-800">HACK</small>
-              <h3>Open Hack U 2023 ONLINEOpen Hack U 2023 ONLINE</h3>
-              <p className="">
-                最優秀賞・Happy Hacking賞
-              </p>
-              <p>
-                <a
-                  href="https://hacku.yahoo.co.jp/hacku2023_online/"
-                  className="inline-flex font-medium items-center text-fg-brand hover:underline text-blue-500 underline"
-                >
-                  Open Hack U 2023 ONLINE
-                </a>
-              </p>
-
-              <p>作品名「ポチナビ」・チーム名「雛たち」</p>
-
-              <button className="bg-green-800 py-2 px-2 rounded-2xl m-2 text-2sm w-40 md:w-50">
-                <a
-                  href="https://github.com/Naoya-Yasuda/HackU2023_project.git"
-                  className="block  flex w-full text-center justify-center"
-                >
-                  <FontAwesomeIcon icon={faGithub} className="w-5 text-white" />
-                  <p className="text-white pl-1">GitHub</p>
-                </a>
-              </button>
-            </div>
-
-            <div className="shadow-lg p-6 m-3">
-              <Image
-                className="w-80"
-                src="/academy-thesis.png"
-                alt="ハッカソンイメージ"
-                width={800}
-                height={600}
-                priority
-              />
-              <small className="text-green-800">HACK</small>
-              <h3　className="text-lg">卒業研究：精神的苦痛の関連要因の探索</h3>
-              <p className="text-sm">
-                統計解析と機械学習を用いた深刻な精神的苦痛の関連要因の探索
-              </p>
-
-              <button className="bg-green-800 py-2 px-2 rounded-2xl m-4 text-2sm w-4/5 text-center w-40 md:w-50">
+            <div className="p-2 my-3 shadow-sm flex">
+              <div className="p-2">
+                <p>2026年</p>
+                <small>大学</small>
+              </div>
+              <div>
+                <h3>精神的苦痛に関する研究</h3>
+                <small>データから精神的な課題を探る</small>
+                <p>
+                  統計解析・機械学習を活用した深刻な精神的苦痛の関連要因の探索。
+                </p>
                 <a
                   href="https://portfolio-site-thesis-project.vercel.app/"
-                  className="block  flex w-full text-center justify-center"
+                  className="text-sm underline"
+                  target="blank"
                 >
-                  <p className="text-white pl-1">詳細</p>
+                  研究内容を見る
                 </a>
-              </button>
+              </div>
             </div>
 
-            <div className="shadow-lg p-6 m-3">
-              <Image
-                className="w-80"
-                src="/lifenect.png"
-                alt="lifenectイメージ"
-                width={800}
-                height={600}
-                priority
-              />
-              <h3 className="text-lg">個人開発：「LifeNect」</h3>
-              <p className="text-sm">
-                障がいや病気のある方が、孤独や孤立を感じたときに、安心して人とつながれる場所をつくりたいという思いから開発したプロダクトです。
-              </p>
-
-              <button className="bg-green-800 py-2 px-2 rounded-2xl m-4 text-2sm w-4/5 text-center w-40 md:w-50">
+            <div className="flex shadow-sm my-3">
+              <div className="p-2">
+                <p>2026年</p>
+                <small>大学</small>
+              </div>
+              <div className="p-2 my-3">
+                <h3>LifeNect</h3>
+                <small>自身の経験をプロダクトへ</small>
+                <p>
+                  経験の共有と人とのつながり、RAGを活用したAIによって、不安や孤独感の軽減を目指すサービスの開発。
+                </p>
                 <a
                   href="https://portfolio-site-lifenect.vercel.app/"
-                  className="block  flex w-full text-center justify-center"
+                  className="text-sm underline"
+                  target="blank"
                 >
-                  <p className="text-white pl-1">詳細</p>
+                  制作実績を見る
                 </a>
-              </button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div id="learn" className="w-5/6 mx-auto">
-          <small className="p-4 font-bold">LEARNING</small>
-          <h3 className="text-2xl font-bold">大学で学んでいること</h3>
-          <p>コンピューターサイエンス</p>
-          <ul>
-            <li>・AI開発</li>
-            <li>・データサイエンス</li>
-            <li>・プログラミング（Python、Rなど、C言語など）</li>
-            <li>・アルゴリズムとデータ構造</li>
-            <li>・インターネット、ネットワーク技術</li>
-            <li>・情報セキュリティ</li>
-            <li>・UNIX</li>
-            <li>・生成AI概論</li>
-          </ul>
-          <div>
-            <div className="w-full grid grid-cols-1 md:grid-cols-4 mx-auto">
-              <div className="">
+        <div id="work" className="w-5/6 mx-auto font-bold my-15">
+          <small className="p-4">PRODUCT</small>
+          <h3 className="text-2xl font-bold">制作物・活動</h3>
+          <div className="">
+            <div className="shadow-sm p-6 m-2 lg:flex lg:justify-between my-6">
+              <div className="w-2/4 lg:w-1/5 max-lg:mx-auto">
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-80"
+                  src="/2024-web-contest.png"
+                  alt="第24回webコンテスト"
+                  width={800}
+                  height={600}
+                  priority
+                />
+              </div>
+              <div className="lg:w-4/5 max-lg:mx-auto p-2">
+                <h3 className="text-2xl pb-2">
+                  第24回全国中学高校Webコンテスト(高校生の部)
+                </h3>
+                <p className="">
+                  ~5人の生徒がチームとなり、学習教材と問題解決の二つの分野から一つのWeb作品を作り、その制作過程と成果を競うコンテストです。
+                  私たちのチームは、学習教材として環境問題のうち、海洋・水質・大気汚染を取り上げ、PPP(Pollution
+                  Prevention Process)として参加し、銀賞を獲得しました。
+                </p>
+                <button className="bg-green-800 w-50 p-3 my-10 block mx-auto lg:mx-0">
+                  <a
+                    href="https://contest.japias.jp/tqj24/240313G/"
+                    className="block font-medium items-center text-white hover:underline text-blue-500"
+                    target="blank"
+                  >
+                    詳しく見る
+                  </a>
+                </button>
+              </div>
+            </div>
+
+            <div className="shadow-sm p-6 m-2 lg:flex lg:justify-between my-6">
+              <div className="w-2/4 lg:w-1/5 mx-auto">
+                <Image
+                  className="w-80"
+                  src="/hack-u.png"
+                  alt="ハッカソンイメージ"
+                  width={800}
+                  height={600}
+                  priority
+                />
+              </div>
+              <div className="lg:w-4/5 max-lg:mx-auto p-2">
+                <h3 className="text-2xl pb-2">
+                  Open Hack U 2023 ONLINEOpen Hack U 2023 ONLINE
+                </h3>
+                <p className="">
+                  学生がチームを組みアイデアの企画から開発・発表までを限られた時間で行うハッカソンにチーム雛たちとして参加し、最優秀賞とHappy
+                  Hacking賞を獲得しました。チームで開発したアプリは、目の見えない方々が日常生活をより安全かつ自立して過ごすための支援を目的とした、視覚障害者向けのナビゲーションアプリ「ポチナビ」を開発しました。
+                </p>
+                <button className="bg-green-800 w-50 p-3 my-10 block mx-auto lg:mx-0">
+                  <a
+                    href="https://hack-u-portfolio-site.vercel.app/"
+                    className="block font-medium items-center text-white hover:underline text-blue-500"
+                    target="blank"
+                  >
+                    詳しく見る
+                  </a>
+                </button>
+              </div>
+            </div>
+
+            <div className="shadow-sm p-6 m-2 lg:flex lg:justify-between my-6">
+              <div className="w-2/4 lg:w-1/5 mx-auto">
+                <Image
+                  className="w-80"
+                  src="/academy-thesis.png"
+                  alt="卒業研究のイメージ画像"
+                  width={800}
+                  height={600}
+                  priority
+                />
+              </div>
+              <div className="lg:w-4/5 max-lg:mx-auto p-2">
+                <h3 className="text-2xl pb-2">
+                  卒業研究：精神的苦痛の関連要因の探索
+                </h3>
+                <p className="">
+                  2024年の米国国民健康面接調査（NHIS）の成人データを用いて、K6指標に基づく深刻な精神的苦痛の有無と、心理的・社会的要因、身体的・生活上の要因、および人口統計学的要因との関連を探索的に分析
+                </p>
+                <button className="bg-green-800 w-50 p-3 my-10 block mx-auto lg:mx-0">
+                  <a
+                    href="https://portfolio-site-thesis-project.vercel.app/"
+                    className="block font-medium items-center text-white hover:underline text-blue-500"
+                    target="blank"
+                  >
+                    詳しく見る
+                  </a>
+                </button>
+              </div>
+            </div>
+
+            <div className="shadow-sm p-6 m-2 lg:flex lg:justify-between my-6">
+              <div className="w-2/4 lg:w-1/5 mx-auto">
+                <Image
+                  className="w-80"
+                  src="/lifenect.png"
+                  alt="lifenectイメージ"
+                  width={800}
+                  height={600}
+                  priority
+                />
+              </div>
+              <div className="lg:w-4/5 max-lg:mx-auto p-2">
+                <h3 className="text-2xl pb-2">個人開発：「LifeNect」</h3>
+                <p className="">
+                  孤独を感じている人や経験を発信したい人どうしが繋がれるコミュニティサービスです。ユーザー同士が交流するとデータが増えていき独自のAIを構築できます。
+                  情報不足を解消することで、不安や孤独感を軽減することをコンセプトに開発しました。
+                </p>
+
+                <button className="bg-green-800 w-50 p-3 my-10 block mx-auto lg:mx-0">
+                  <a
+                    href="https://portfolio-site-lifenect.vercel.app/"
+                    className="block font-medium items-center text-white hover:underline text-blue-500"
+                    target="blank"
+                  >
+                    詳しく見る
+                  </a>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="learn" className="w-5/6 mx-auto my-15">
+          <small className="p-4 font-bold">LEARNING</small>
+          <h3 className="text-2xl font-bold">学んだこと</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+            <div className="shadow-sm p-5 m-2">
+              <h3 className="xl font-bold">AIプログラミング</h3>
+              <p>
+                AIを利用したアプリを外部APIを通して開発する方法や既存のAIモデルをアプリに組み込む、転移学習といったことを学びました。
+              </p>
+            </div>
+            <div className="shadow-sm p-5 m-2">
+              <h3 className="xl font-bold">アプリ開発</h3>
+              <p>
+                フロントエンドとバックエンドのフレームワークを使用しアプリを開発し、PaaSを利用したホスティングを学びました。
+              </p>
+            </div>
+            <div className="shadow-sm p-5 m-2">
+              <h3 className="xl font-bold">データサイエンス</h3>
+              <p>
+                記述統計や確率分布を使用した母集団の推定や検定、機械学習モデルによる予測と分析について学びました。
+              </p>
+            </div>
+            <div className="shadow-sm p-5 m-2">
+              <h3 className="xl font-bold">コンピューターサイエンス</h3>
+              <p>
+                コンピューターの仕組みやデータ構造とアルゴリズム、ネットワークとセキュリティ、Linuxについて学びました。
+              </p>
+            </div>
+            <div className="shadow-sm p-5 m-2">
+              <h3 className="xl font-bold">チーム開発</h3>
+              <p>
+                問題の定義から企画、機能の提案と開発までをチームを組んで開発
+              </p>
+            </div>
+          </div>
+          <div>
+            <div className="w-full grid grid-cols-1 md:grid-cols-4 mx-auto my-10">
+              <div className="shadow-sm py-3 m-2">
+                <Image
+                  className="w-30 block mx-auto"
                   src="/openbadge01.png"
                   alt="AI卒業研究のオープンバッジ"
                   width={800}
@@ -185,7 +369,7 @@ export default function Home() {
                   priority
                 />
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/badge-qr01.png"
                   alt="AI卒業研究のオープンバッジQRコード"
                   width={800}
@@ -194,9 +378,9 @@ export default function Home() {
                 />
               </div>
 
-              <div>
+              <div className="shadow-sm py-3 m-2">
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/openbadge-02.png"
                   alt="AI応用基礎レベルのオープンバッジ"
                   width={800}
@@ -204,7 +388,7 @@ export default function Home() {
                   priority
                 />
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/badgeqr-02.png"
                   alt="AI応用基礎レベルのオープンバッジQRコード"
                   width={800}
@@ -213,9 +397,9 @@ export default function Home() {
                 />
               </div>
 
-              <div>
+              <div className="shadow-sm py-3 m-2">
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/openbadge-03.png"
                   alt="AI/Artificial Intelligenceのオープンバッジ"
                   width={800}
@@ -223,7 +407,7 @@ export default function Home() {
                   priority
                 />
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/badgeqr-03.png"
                   alt="AI/Artificial IntelligenceのオープンバッジQRコード"
                   width={800}
@@ -232,9 +416,9 @@ export default function Home() {
                 />
               </div>
 
-              <div className="">
+              <div className="shadow-sm py-3 m-2">
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/openbadge-04.png"
                   alt="ソフトウェア/Software Engineeringのオープンバッジ"
                   width={800}
@@ -242,7 +426,7 @@ export default function Home() {
                   priority
                 />
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto "
                   src="/badgeqr-04.png"
                   alt="ソフトウェア/Software EngineeringのオープンバッジQRコード"
                   width={800}
@@ -251,9 +435,9 @@ export default function Home() {
                 />
               </div>
 
-              <div className="">
+              <div className="shadow-sm py-3 m-2">
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/openbadge05.png"
                   alt="テクノロジー基礎Ⅰのオープンバッジ"
                   width={800}
@@ -261,7 +445,7 @@ export default function Home() {
                   priority
                 />
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/badgeqr-05.png"
                   alt="テクノロジー基礎ⅠのオープンバッジQRコード"
                   width={800}
@@ -270,9 +454,9 @@ export default function Home() {
                 />
               </div>
 
-              <div className="">
+              <div className="shadow-sm py-3 m-2">
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/openbadge07.png"
                   alt="テクノロジー基礎IIのオープンバッジ"
                   width={800}
@@ -280,7 +464,7 @@ export default function Home() {
                   priority
                 />
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/badgeqr-07.png"
                   alt="テクノロジー基礎IIのオープンバッジQRコード"
                   width={800}
@@ -289,9 +473,9 @@ export default function Home() {
                 />
               </div>
 
-              <div className="">
+              <div className="shadow-sm py-3 m-2">
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/openbadge06.png"
                   alt="数学基礎/のオープンバッジ"
                   width={800}
@@ -299,7 +483,7 @@ export default function Home() {
                   priority
                 />
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/badgeqr-06.png"
                   alt="テクノロジー基礎ⅠのオープンバッジQRコード"
                   width={800}
@@ -308,9 +492,9 @@ export default function Home() {
                 />
               </div>
 
-              <div className="">
+              <div className="shadow-sm py-3 m-2">
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/openbadge08.png"
                   alt="AIリテラシーレベルのオープンバッジ"
                   width={800}
@@ -318,7 +502,7 @@ export default function Home() {
                   priority
                 />
                 <Image
-                  className="w-50 block mx-auto"
+                  className="w-30 block mx-auto"
                   src="/badgeqr-08.png"
                   alt="AIリテラシーレベルのオープンバッジQRコード"
                   width={800}
@@ -330,43 +514,61 @@ export default function Home() {
           </div>
         </div>
 
-        <div id="learn" className="w-5/6 mx-auto">
+        <div id="skills" className="w-5/6 mx-auto">
           <small className="p-4 font-bold">SKILL</small>
           <h3 className="text-2xl font-bold">スキル・使用ツール</h3>
-          <div>
-            <p className="px-3 py-1 w-30 text-center m-2">
-              HTML/CSS
-            </p>
-            <p className="px-3 py-1 w-50 text-center m-2">
+          <div className="grid gric-cols-1 md:grid-cols-2 lg:grid-cols-4">
+            <p className="text-center m-2 shadow-sm p-4">HTML/CSS</p>
+            <p className="text-center m-2 shadow-sm p-4">
               JavaScript/TypeScript
             </p>
-            <p className="px-3 py-1 w-40 text-center m-2">
-              Next.js/React.js
-            </p>
-            <p className="px-3 py-1 w-40 text-center m-2">
-              Python/R
-            </p>
-            <p className="px-3 py-1 w-60 text-center m-2">
-              Django/Tensorflow/PyTorch
-            </p>
-            <p className="px-3 py-1 w-50 text-center m-2">
-              GitHub/Vscode/Codex
-            </p>
-            <p className="px-3 py-1 w-50 text-center m-2">
-              Render.com/vercel/
-            </p>
-            <p className="px-3 py-1 w-50 text-center m-2">
-              Resend/Namecheape/
-            </p>
-            <p className="px-3 py-1 w-50 text-center m-2">
-              Pinecone/supabase
-            </p>
-            <p className="px-3 py-1 w-30 text-center m-2">
-              CloudFlare
-            </p>
+            <p className="text-center m-2 shadow-sm p-4">Next.js/React.js</p>
+            <p className="text-center m-2 shadow-sm p-4">Python/R</p>
+            <p className="text-center m-2 shadow-sm p-4">Django</p>
+            <p className="text-center m-2 shadow-sm p-4">Tensorflow</p>
+            <p className="text-center m-2 shadow-sm p-4">GitHub/Vscode/Codex</p>
+            <p className="text-center m-2 shadow-sm p-4">Render.com/vercel/</p>
+            <p className="text-center m-2 shadow-sm p-4">Resend/Namecheape/</p>
+            <p className="text-center m-2 shadow-sm p-4">Pinecone</p>
+            <p className="text-center m-2 shadow-sm p-4">supabase</p>
+            <p className="text-center m-2 shadow-sm p-4">CloudFlare</p>
           </div>
         </div>
+        <div className="text-center mt-15 mx-auto items-center">
+          <h3>連絡先</h3>
+          <a
+            href="https://github.com/NK-kimiya?tab=repositories"
+            className="mt-6 inline-flex items-center gap-2 bg-green-800 px-20 py-3 font-semibold hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white text-white"
+          >
+            <FontAwesomeIcon
+              icon={faGithub}
+              className="w-5"
+              aria-hidden="true"
+            />
+            GitHub
+          </a>
+          <p className="p-4">Kinarishige26@gmail.com</p>
+        </div>
       </main>
+      <footer className="md:flex md:justify-between mt-10 bg-gray-800">
+        <h1 className="text-2xl py-2 px-4 text-gray-400">kimiyasu</h1>
+        <nav className="">
+          <ul className="flex text-gray-500">
+            <li className="p-2">
+              <a href="#work">ABOUT</a>
+            </li>
+            <li className="p-2">
+              <a href="#work">ACTIVE</a>
+            </li>
+            <li className="p-2">
+              <a href="#learn">LEARNING</a>
+            </li>
+            <li className="p-2">
+              <a href="#SKILLS">SKILLS</a>
+            </li>
+          </ul>
+        </nav>
+      </footer>
     </div>
   );
 }
