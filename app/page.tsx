@@ -5,7 +5,7 @@ import { faGithub } from "@fortawesome/free-brands-svg-icons";
 export default function Home() {
   return (
     <div className="">
-      <header className="md:flex md:justify-between">
+      <header className="bg-black text-white md:flex md:justify-between">
         <h1 className="text-2xl py-2 px-4">kimiyasu</h1>
         <nav className="">
           <ul className="flex">
