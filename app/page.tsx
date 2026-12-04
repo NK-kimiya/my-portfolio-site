@@ -8,22 +8,22 @@ export default function Home() {
       <ul className="md:flex">
         <li>
           <a className="block p-2" href="#about">
-            ABOUT
+            プロフィール
           </a>
         </li>
         <li>
           <a className="block p-2" href="#work">
-            ACTIVE
+            実績・活動
           </a>
         </li>
         <li>
           <a className="block p-2" href="#learn">
-            LEARNING
+            学んだこと
           </a>
         </li>
         <li>
           <a className="block p-2" href="#skills">
-            SKILLS
+            スキル
           </a>
         </li>
       </ul>
@@ -96,10 +96,9 @@ export default function Home() {
       </div>
       <main className="">
         <div id="about" className="w-5/6 mx-auto font-bold my-15">
-          <small className="p-4">About Me</small>
-          <h3 className="text-2xl font-bold">私について</h3>
+          <small className="p-4">PROFILE</small>
+          <h3 className="text-2xl font-bold">プロフィール</h3>
           <p>
-            私は、自身の経験を原点に、ITの力で人々の不安や孤独感を緩和することを目指しています。
             1歳3カ月のとき、高リスク群の神経芽腫と診断されました。抗がん剤治療によって完治したものの、治療の副作用は身体の成長に大きな影響を及ぼし、その後の人生にもさまざまな制約をもたらしました。
             中学生になると、後遺症によって大好きだったスポーツができなくなったことに加え、身体的な制約や将来に対するさまざまな葛藤を抱えるようになりました。さらに、日常生活の中で心ない言葉を掛けられることも多く、自分自身の価値を見失い、深い孤独を感じるようになりました。
             高校への進学を機に環境が変わることを期待しましたが、思い描いていたようにはいきませんでした。
@@ -110,7 +109,8 @@ export default function Home() {
           <div className="my-10">
             <div className="flex shadow-sm my-3">
               <div className="p-2">
-                <p>2021年高校</p>
+                <p>2021年</p>
+                <small>高校</small>
               </div>
               <div className="p-2">
                 <h3>Pollution Prevention Process</h3>
@@ -119,7 +119,7 @@ export default function Home() {
                   環境問題に関するWeb教材の制作。全国中学高校Webコンテスト銀賞。
                 </p>
                 <a
-                  href="https://contest.japias.jp/tqj24/240313G/"
+                  href="https://portfolio-ppp.vercel.app/"
                   className="text-sm underline"
                   target="blank"
                 >
@@ -193,9 +193,51 @@ export default function Home() {
           </div>
         </div>
 
+        <section
+          aria-labelledby="education-heading"
+          className="mt-8 w-5/6 mx-auto"
+        >
+          <h4 id="education-heading" className="text-xl font-bold">
+            学歴
+          </h4>
+          <ol className="mt-4 ml-2 space-y-6 border-l-2 border-green-800/30">
+            <li className="relative pl-5">
+              <span
+                aria-hidden="true"
+                className="absolute top-2 -left-[7px] size-3 rounded-full bg-green-800"
+              />
+              <h5 className="text-lg">高校</h5>
+              <p>アレセイア湘南高校特進コース</p>
+              <p className="mt-1 text-sm font-normal">令和3年4月入学</p>
+            </li>
+            <li className="relative pl-5">
+              <span
+                aria-hidden="true"
+                className="absolute top-2 -left-[7px] size-3 rounded-full bg-green-800"
+              />
+              <p>鹿島学園高等学校(通信制)</p>
+              <small>サポート校：トライ式高等学院普通科</small>
+              <p className="mt-1 text-sm font-normal">
+                令和3年9月転入学～令和5年3月卒業
+              </p>
+            </li>
+            <li className="relative pl-5">
+              <span
+                aria-hidden="true"
+                className="absolute top-2 -left-[7px] size-3 rounded-full bg-green-800"
+              />
+              <h5 className="text-lg">大学</h5>
+              <p>サイバー大学IT総合学科</p>
+              <p className="mt-1 text-sm font-normal">
+                令和5年4月入学 ～ 令和9年3月卒業予定
+              </p>
+            </li>
+          </ol>
+        </section>
+
         <div id="work" className="w-5/6 mx-auto font-bold my-15">
-          <small className="p-4">PRODUCT</small>
-          <h3 className="text-2xl font-bold">制作物・活動</h3>
+          <small className="p-4">ACTIVE</small>
+          <h3 className="text-2xl font-bold">実績・活動</h3>
           <div className="">
             <div className="shadow-sm p-6 m-2 lg:flex lg:justify-between my-6">
               <div className="w-2/4 lg:w-1/5 max-lg:mx-auto">
@@ -209,17 +251,17 @@ export default function Home() {
                 />
               </div>
               <div className="lg:w-4/5 max-lg:mx-auto p-2">
-                <h3 className="text-2xl pb-2">
-                  第24回全国中学高校Webコンテスト(高校生の部)
+                <h3 className="text-lg pb-2">
+                  第24回全国中学高校Webコンテスト(高校の部)
                 </h3>
-                <p className="">
+                <p className="text-sm">
                   ~5人の生徒がチームとなり、学習教材と問題解決の二つの分野から一つのWeb作品を作り、その制作過程と成果を競うコンテストです。
                   私たちのチームは、学習教材として環境問題のうち、海洋・水質・大気汚染を取り上げ、PPP(Pollution
                   Prevention Process)として参加し、銀賞を獲得しました。
                 </p>
                 <button className="bg-green-800 w-50 p-3 my-10 block mx-auto lg:mx-0">
                   <a
-                    href="https://contest.japias.jp/tqj24/240313G/"
+                    href="https://portfolio-ppp.vercel.app/"
                     className="block font-medium items-center text-white hover:underline text-blue-500"
                     target="blank"
                   >
@@ -241,10 +283,10 @@ export default function Home() {
                 />
               </div>
               <div className="lg:w-4/5 max-lg:mx-auto p-2">
-                <h3 className="text-2xl pb-2">
+                <h3 className="text-lg pb-2">
                   Open Hack U 2023 ONLINEOpen Hack U 2023 ONLINE
                 </h3>
-                <p className="">
+                <p className="text-sm">
                   学生がチームを組みアイデアの企画から開発・発表までを限られた時間で行うハッカソンにチーム雛たちとして参加し、最優秀賞とHappy
                   Hacking賞を獲得しました。チームで開発したアプリは、目の見えない方々が日常生活をより安全かつ自立して過ごすための支援を目的とした、視覚障害者向けのナビゲーションアプリ「ポチナビ」を開発しました。
                 </p>
@@ -272,10 +314,10 @@ export default function Home() {
                 />
               </div>
               <div className="lg:w-4/5 max-lg:mx-auto p-2">
-                <h3 className="text-2xl pb-2">
+                <h3 className="text-lg pb-2">
                   卒業研究：精神的苦痛の関連要因の探索
                 </h3>
-                <p className="">
+                <p className="text-sm">
                   2024年の米国国民健康面接調査（NHIS）の成人データを用いて、K6指標に基づく深刻な精神的苦痛の有無と、心理的・社会的要因、身体的・生活上の要因、および人口統計学的要因との関連を探索的に分析
                 </p>
                 <button className="bg-green-800 w-50 p-3 my-10 block mx-auto lg:mx-0">
@@ -302,8 +344,8 @@ export default function Home() {
                 />
               </div>
               <div className="lg:w-4/5 max-lg:mx-auto p-2">
-                <h3 className="text-2xl pb-2">個人開発：「LifeNect」</h3>
-                <p className="">
+                <h3 className="text-lg pb-2">個人開発：「LifeNect」</h3>
+                <p className="text-sm">
                   孤独を感じている人や経験を発信したい人どうしが繋がれるコミュニティサービスです。ユーザー同士が交流するとデータが増えていき独自のAIを構築できます。
                   情報不足を解消することで、不安や孤独感を軽減することをコンセプトに開発しました。
                 </p>
